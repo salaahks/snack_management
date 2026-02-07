@@ -1,0 +1,152 @@
+.commandes-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  color: #2c3e50;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.new-command-btn {
+  background-color: #ff5722;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: background-color 0.3s ease;
+}
+
+.new-command-btn:hover {
+  background-color: #e64a19;
+}
+
+.commandes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 25px;
+}
+
+.commande-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+}
+
+.commande-card:hover {
+  transform: translateY(-4px);
+}
+
+.card-header {
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.commande-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.commande-date {
+  font-size: 13px;
+  color: #999;
+}
+
+.produits-list {
+  padding: 16px 20px;
+  flex-grow: 1;
+}
+
+.produit-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+.produit-item:not(:last-child) {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.commande-footer {
+  padding: 16px 20px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.status-toggle-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 50px;
+  text-transform: capitalize;
+}
+
+.status-toggle-btn.livree {
+  background: #e6f4ea;
+  color: #2e7d32;
+}
+
+.status-toggle-btn.preparation {
+  background-color: #e3f2fd;
+  color: #1565c0;
+}
+
+.status-toggle-btn.attente {
+  background-color: #fff8e1;
+  color: #f57c00;
+}
+
+.details-btn {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1976d2;
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.details-btn:hover {
+  text-decoration: underline;
+}
+
+.btn-delete{
+  border-radius: 15px ;
+  border: none;
+  background-color: rgb(217, 30, 30);
+  color: white;
+  margin: 10px;
+  padding: 5px;
+}

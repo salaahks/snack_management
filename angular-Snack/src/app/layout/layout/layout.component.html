@@ -1,0 +1,113 @@
+<div class="layout">
+  <!-- Barre latérale -->
+  <aside [class.closed]="!isSidebarOpen">
+    <div class="top">
+      <div class="logo">
+        <img class="shadow-md rounded-full w-15 h-15 object-cover" src="/LogoFD.png" alt="Logo Paradis Food">   
+        <h2>Paradis<span class="danger"> Food</span></h2>
+      </div>
+    </div>
+<!-- Icône de notification -->
+
+
+
+    <div class="sidebar">
+      <a routerLink="dashbord" routerLinkActive="active">
+        <span class="material-icons-sharp">grid_view</span>
+        <h3>Dashboard</h3>
+      </a>
+      <a routerLink="employe" routerLinkActive="active">
+        <span class="material-icons-sharp">person</span>
+        <h3>Employé</h3>
+      </a>
+      <a routerLink="categorie" routerLinkActive="active">
+        <span class="material-icons-sharp">receipt_long</span>
+        <h3>Catégories</h3>
+      </a>
+      <a routerLink="produit" routerLinkActive="active">
+        <span class="material-icons-sharp">insights</span>
+        <h3>Produits</h3>
+      </a>
+      <a routerLink="stock" routerLinkActive="active">
+        <span class="material-icons-sharp">inventory</span>
+        <h3>Stock</h3>
+      </a>
+      <a routerLink="fournisseur" routerLinkActive="active">
+        <span class="material-icons-sharp">add</span>
+        <h3>Fournisseurs</h3>
+      </a>
+      <a (click)="logout()">
+        <span class="material-icons-sharp">logout</span>
+        <h3>Déconnexion</h3>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Contenu principal -->
+  <main>
+    <mat-toolbar color="primary">
+      
+      <button mat-icon-button (click)="toggleSidebar()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <a routerLink="dashbord">Paradis Food</a>
+      <div class="w-full"></div>
+
+      <div *ngIf="alertes.length > 0" class="relative mr-4">
+        <button mat-icon-button [matMenuTriggerFor]="menuAlertes">
+          <mat-icon>notifications</mat-icon>
+          <span class="notif-badge">{{ alertes.length }}</span>
+        </button>
+        <mat-menu #menuAlertes="matMenu">
+          <ng-container *ngFor="let alerte of alertes">
+            <button mat-menu-item>
+              <mat-icon color="warn">warning</mat-icon>
+              <span>{{ alerte }}</span>
+            </button>
+          </ng-container>
+        </mat-menu>
+      </div>
+      <mat-menu #notificationMenu="matMenu">
+        <ng-container *ngIf="alertes.length > 0; else noNotif">
+          <button mat-menu-item disabled>
+            <mat-icon>info</mat-icon>
+            <span>{{ alertes[0] }}</span> <
+          </button>
+        </ng-container>
+        <ng-template #noNotif>
+          <button mat-menu-item disabled>
+            <span>Aucune notification</span>
+          </button>
+        </ng-template>
+      </mat-menu>
+      
+      <ng-container *ngIf="isLoggedIn()">
+        <div *ngIf="authService.getUserDetail() as admin">
+          <div>
+            <button [matMenuTriggerFor]="userMenu" class="flex gap-3 cursor-pointer items-center" style="margin-right: 14rem;">
+              <mat-icon>account_circle</mat-icon>
+              <h1 class="p-0 m-0 font-medium">
+                Bonjour {{ admin.prenom }} {{ admin.nom }}
+              </h1>
+            </button>
+            <mat-menu #userMenu="matMenu">
+              <button mat-menu-item [routerLink]="['/account', admin.id]">
+                <mat-icon>person</mat-icon>
+                Profil
+              </button>              
+              <button mat-menu-item (click)="logout()">
+                <mat-icon>logout</mat-icon>
+                Déconnexion
+              </button>
+            </mat-menu>
+          </div>
+        </div>
+      </ng-container>
+    </mat-toolbar>
+
+    <!-- Zone pour afficher les composants -->
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

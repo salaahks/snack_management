@@ -1,0 +1,39 @@
+<div class="commandes-container">
+  <div class="header">
+    <h1>Commandes</h1>
+    <a routerLink="/layout/categorie-produit">
+    <button class="new-command-btn">
+      <span class="plus-icon">+</span>
+      Nouvelle commande
+    </button>
+  </a>
+  </div>
+
+  <div class="commandes-grid">
+    <div *ngFor="let commande of commandes" class="commande-card">
+      <div class="card-header">
+        <div>
+          <h2>Commande #{{ commande.idCommande }}</h2>
+          <p class="commande-date">{{ commande.dateCommande | date: 'd MMM y à HH:mm' }}</p>
+        </div>
+        <button (click)="toggleStatus(commande)" style="border: none;" class="status-toggle-btn" [ngClass]="getStatusClass(commande.statutCommande)">
+          {{ getStatusLabel(commande.statutCommande) }}
+        </button>        
+      </div>
+
+      <div class="produits-list">
+        <div *ngFor="let p of commande.produits" class="produit-item">
+          <span class="produit-name">{{ getProduitName(p.idProduit) }} × {{ p.quantite }}</span>
+          <span class="produit-price">{{ p.prix * p.quantite | number:'1.2-2' }} Dh</span>
+        </div>
+      </div>
+
+      <div class="commande-footer">
+        <div class="total">Total: {{ commande.montantTotal | number:'1.2-2' }} Dh</div>
+        <div>
+          <button class="btn-delete" (click)="deleteCommande(commande.idCommande)" style="text-decoration: none;">Annuler</button>
+          <a [routerLink]="['/layout/paiement', commande.idCommande]" style="text-decoration: none;" class="details-btn">Détails</a>
+        </div>
+      </div>
+  </div>
+</div>

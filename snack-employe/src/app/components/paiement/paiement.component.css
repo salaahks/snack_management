@@ -1,0 +1,319 @@
+:host {
+  display: block;
+  padding: 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Conteneur principal */
+.paiement-box {
+  max-width: 600px;
+  margin: 2rem auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  padding: 2rem;
+  border: 1px solid #e5e7eb;
+}
+
+/* Titre */
+.paiement-box h2 {
+  font-size: 1.75rem;
+  color: #d35400;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Section produits */
+.produits-section {
+  background-color: #f9fafb;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.produits-section h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.produit-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.produit-item span:last-child {
+  color: #333;
+}
+
+.produit-item small {
+  color: #6b7280;
+  font-weight: normal;
+}
+
+.produits-section hr {
+  margin: 1rem 0;
+  border-color: #e0e0e0;
+}
+
+.total-articles {
+  text-align: right;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* Section paiement */
+.paiement-methode h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.paiement-methode .form-check {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 2rem;
+}
+
+.paiement-methode input[type="radio"] {
+  accent-color: #d35400;
+  cursor: pointer;
+}
+
+.paiement-methode label {
+  margin-left: 0.5rem;
+  color: #333;
+  cursor: pointer;
+}
+
+/* Section total */
+.paiement-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1.5rem 0;
+  color: #333;
+}
+
+.paiement-total span:last-child {
+  color: #d35400;
+}
+
+/* Bouton */
+.btn-payer {
+  display: block;
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #d35400;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(211, 84, 0, 0.3);
+  transition: background-color 0.3s ease;
+}
+
+.btn-payer:hover {
+  background-color: #b94c00;
+}
+.page-title {
+  text-align: center;
+  color: #d35400;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
+
+.paiement-box {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 700px;
+  margin: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.commande-info h4 {
+  color: #d35400;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.commande-info p {
+  color: #666;
+  margin-bottom: 0.3rem;
+}
+
+.commande-info .total {
+  font-weight: bold;
+  color: #27ae60;
+}
+
+.produits-section {
+  margin-top: 2rem;
+}
+
+.produits-section h4 {
+  color: #d35400;
+  margin-bottom: 1rem;
+}
+
+.produit-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.produit-item small {
+  color: #999;
+  margin-left: 5px;
+}
+
+.total-articles {
+  text-align: right;
+  font-size: 0.9rem;
+  color: #444;
+  margin-top: 10px;
+}
+
+.paiement-methode {
+  margin-top: 2rem;
+}
+
+.paiement-methode h4 {
+  color: #d35400;
+  margin-bottom: 1rem;
+}
+
+.form-check {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+input[type="radio"] {
+  accent-color: #d35400;
+}
+
+.btn-payer {
+  background-color: #d35400;
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-top: 2rem;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-payer:hover {
+  background-color: #b94c00;
+}
+
+.btn-payer:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+.facture-box {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 700px;
+  margin: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.facture-box h2 {
+  font-size: 1.75rem;
+  color: #d35400;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Section commande-info */
+.commande-info h4 {
+  color: #d35400;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.commande-info p {
+  color: #666;
+  margin-bottom: 0.3rem;
+}
+
+.commande-info .total {
+  font-weight: bold;
+  color: #27ae60;
+}
+
+/* Section produits */
+.produits-section {
+  margin-top: 2rem;
+}
+
+.produits-section h4 {
+  color: #d35400;
+  margin-bottom: 1rem;
+}
+
+.produit-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.produit-item small {
+  color: #999;
+  margin-left: 5px;
+}
+
+.total-articles {
+  text-align: right;
+  font-size: 0.9rem;
+  color: #444;
+  margin-top: 10px;
+}
+
+/* Bouton pour imprimer */
+.btn-imprimer {
+  background-color: #d35400;
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-top: 2rem;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-imprimer:hover {
+  background-color: #b94c00;
+}
+
+.btn-imprimer:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}

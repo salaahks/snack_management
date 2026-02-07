@@ -1,0 +1,77 @@
+<div class="container">
+  <button class="btn-add" (click)="toggleForm()">
+    {{ showForm ? 'Fermer' : 'Ajouter Employé' }}
+  </button>
+
+  <!-- Formulaire Modal -->
+  <div class="modal" *ngIf="showForm">
+    <div class="modal-content">
+      <h2 class="employee-header">{{ isEditMode ? 'Modifier' : 'Ajouter' }} Employé</h2>
+      <form (submit)="saveEmploye()">
+        <div class="employee-info">
+          <input type="text" [(ngModel)]="employe.nom" name="nom" placeholder="Nom" required />
+          <input type="text" [(ngModel)]="employe.prenom" name="prenom" placeholder="Prénom" required />
+          <input type="email" [(ngModel)]="employe.email" name="email" placeholder="Email" required />
+          <input type="text" [(ngModel)]="employe.telephone" name="telephone" placeholder="Téléphone" required />
+          <input type="text" [(ngModel)]="employe.adresse" name="adresse" placeholder="Adresse" required />
+          <input type="date" [(ngModel)]="employe.dateNaissance" name="dateNaissance" required />
+          <select [(ngModel)]="employe.genre" name="genre" required>
+            <option [value]="true">Homme</option>
+            <option [value]="false">Femme</option>
+          </select>
+          <input type="text" [(ngModel)]="employe.poste" name="poste" placeholder="Poste" required />
+          <input type="number" [(ngModel)]="employe.salaire" name="salaire" placeholder="Salaire" required />
+          <input type="date" [(ngModel)]="employe.dateEmbauche" name="dateEmbauche" required />
+          <input type="text" [(ngModel)]="employe.image" name="image" placeholder="URL de l'image" />
+          <input type="text" [(ngModel)]="employe.login" name="login" placeholder="Login" required />
+          <input type="password" [(ngModel)]="employe.password" name="password" placeholder="Mot de passe" required />
+        </div>
+
+        <div class="employee-actions">
+          <button type="submit" class="btn-edit">
+            {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+          </button>
+          <button type="button" class="btn-delete" (click)="toggleForm()">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Liste des employés -->
+  <div class="employees-grid">
+    <div *ngFor="let emp of employes" class="employee-card">
+      <div class="employee-header">
+        <span class="user-icon">👤</span>
+        <h3>{{ emp.nom }} {{ emp.prenom }}</h3>
+      </div>
+      <div class="employee-info">
+        <p><strong>Email:</strong> {{ emp.email }}</p>
+        <p><strong>Poste:</strong> {{ emp.poste }}</p>
+        <p><strong>Salaire:</strong> {{ emp.salaire }} Dh</p>
+      </div>
+      <div class="employee-actions">
+        <button class="btn-edit" (click)="editEmploye(emp)">Modifier</button>
+        <button class="btn-delete" (click)="deleteEmploye(emp.idEmploye)">Supprimer</button>
+        <button class="btn-view" (click)="toggleDetails(emp)">Voir plus</button>
+      </div>
+
+      <!-- Détails supplémentaires affichés quand on clique sur "Voir plus" -->
+
+  <div class="modal" *ngIf="isDetailsModalOpen">
+    <div class="modal-content">
+      <h2 class="text-center">Détails de l'Employé</h2>
+      <p><strong>Nom :</strong> {{ selectedEmploye?.nom }}</p>
+      <p><strong>Prénom :</strong> {{ selectedEmploye?.prenom }}</p>
+      <p><strong>Email :</strong> {{ selectedEmploye?.email }}</p>
+      <p><strong>Poste :</strong> {{ selectedEmploye?.poste }}</p>
+      <p><strong>Salaire :</strong> {{ selectedEmploye?.salaire }} Dh</p>
+      <p><strong>Adresse :</strong> {{ selectedEmploye?.adresse }}</p>
+      <p><strong>Téléphone :</strong> {{ selectedEmploye?.telephone }}</p>
+      <p><strong>Date de Naissance :</strong> {{ selectedEmploye?.dateNaissance | date }}</p>
+      <p><strong>Date d'Embauche :</strong> {{ selectedEmploye?.dateEmbauche | date }}</p>
+      <div class="employee-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeDetailsModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>

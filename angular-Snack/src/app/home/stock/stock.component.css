@@ -1,0 +1,123 @@
+.stock-container {
+    padding: 24px;
+    border-radius: 12px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  .stock-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #7c3aed;
+    margin-bottom: 20px;
+  }
+  
+  .stock-table {
+    width: 105%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  
+  .stock-table thead {
+    background-color: #f5f3ff;
+    color: #5b21b6;
+  }
+  
+  .stock-table th, .stock-table td {
+    padding: 12px 16px;
+    text-align: center;
+  }
+  
+  .stock-table tbody tr {
+    transition: background-color 0.3s;
+  }
+  
+  .product-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  .bold-purple {
+    color: #7c3aed;
+    font-weight: 600;
+  }
+  
+  .qty-badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    display: inline-block;
+  }
+  
+  .badge-green {
+    background-color: #d1fae5;
+    color: #065f46;
+  }
+  
+  .badge-orange {
+    background-color: #ff0000;
+    color: white;
+  }
+  
+  .badge-red {
+    background-color: #fee2e2;
+    color: #b91c1c;
+  }
+  
+  .btn-edit,
+  .btn-delete {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+    margin: 0 4px;
+  }
+  
+  .btn-edit {
+    color: #7c3aed;
+  }
+  
+  .btn-delete {
+    color: #ef4444;
+  }
+  
+
+  .btn-add {
+    background-color: #7c3aed;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  
+  .form-stock {
+    background-color: #f9f9ff;
+    padding: 16px;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    display: grid;
+    gap: 12px;
+  }
+  
+  .form-stock input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+  
+  .btn-submit {
+    background-color: #10b981;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }

@@ -1,0 +1,209 @@
+/* Conteneur principal */
+.container {
+    padding: 30px 80px;
+    font-family: Arial, sans-serif;
+  }
+  
+  /* Bouton Ajouter */
+  .btn-add {
+  background: #333;
+  transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+
+
+  .btn-edit,
+.btn-delete,
+.btn-add {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 13px;
+    cursor: pointer;
+    color: white;
+}
+  .btn-add:hover {
+    background: #27ae60;
+    transform: scale(1.05);
+  }
+  
+  /* Grille des catégories */
+  .categorie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 30px;
+  }
+  
+  /* Carte catégorie */
+  .categorie-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+  }
+  
+  .categorie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  }
+  
+  .categorie-card h3 {
+    font-size: 1.5rem;
+    color: #333;
+  }
+  
+  .categorie-image {
+    max-height: 150px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-top: 10px;
+  }
+  
+  /* Groupe de boutons */
+  .categorie-actions button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    color: white;
+    margin: 5px 0;
+    transition: background 0.3s ease;
+  }
+  
+  .btn-edit {
+    background-color: #3498db;
+  }
+  
+  .btn-edit:hover {
+    background-color: #2980b9;
+    transform: scale(1.05);
+  }
+  
+  .btn-delete {
+    background-color: #e74c3c;
+  }
+  
+  .btn-delete:hover {
+    background-color: #c0392b;
+    transform: scale(1.05);
+  }
+  
+  .btn-view {
+    background-color: #f39c12;
+  }
+  
+  .btn-view:hover {
+    background-color: #d35400;
+    transform: scale(1.05);
+  }
+  
+  /* Modal */
+  .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 600px;
+   text-align: center;
+  }
+  
+  .modal-content h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+  
+  /* Formulaire */
+  .categorie-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .categorie-info input[type="text"],
+  .categorie-info input[type="file"] {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  
+  .image-preview {
+    margin-top: 10px;
+    max-width: 150px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  /* Formulaire Actions */
+  .categorie-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Espace plus grand entre les boutons */
+    margin-top: 20px;
+  }
+  
+  .categorie-actions button {
+    padding: 14px 28px; /* Taille plus grande */
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.2s ease;
+  }
+  
+  .btn-close {
+    background-color: #95a5a6;
+  }
+  
+  .btn-close:hover {
+    background-color: #7f8c8d;
+    transform: scale(1.05);
+  }
+  
+  /* Adaptation écran */
+  @media (max-width: 900px) {
+    .categorie-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .categorie-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .modal-content button {
+    padding: 12px 26px;
+    font-size: 1.1rem;
+  }
+  .button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Espacement entre les boutons */
+    margin-top: 15px;
+  }
+  .button-group button {
+    padding: 5px 10px;
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }

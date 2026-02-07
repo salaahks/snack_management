@@ -1,0 +1,93 @@
+<div class="paiement-box">
+  <!-- Titre -->
+  <h2>💲 Résumé du Paiement</h2>
+
+  <!-- Produits -->
+  <div class="produits-section">
+    <h4>Articles sélectionnés</h4>
+    <ul class="list-group">
+      <li *ngFor="let produit of commandeDetails.produits" class="list-group-item bg-light">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-2">
+            <strong class="text-capitalize">{{ produit.libelle }}</strong>
+            <span class="badge bg-warning text-dark">x{{ produit.quantite }}</span>
+          </div>
+          <span class="text-muted">{{ produit.prix }} MAD</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  
+  <hr />
+  
+  <!-- Total des articles -->
+  <div class="total-articles">
+    Nombre total d'articles: <strong>{{ getNombreTotalArticles() }}</strong>
+  </div>
+
+  <!-- Paiement -->
+  <div class="paiement-methode">
+    <h4>Mode de paiement</h4>
+    <div class="form-check">
+      <input type="radio" name="paymentMethod" [(ngModel)]="selectedPaymentMethod" value="card" />
+      <label>Carte bancaire</label>
+    </div>
+    <div class="form-check">
+      <input type="radio" name="paymentMethod" [(ngModel)]="selectedPaymentMethod" value="cash" />
+      <label>Espèces</label>
+    </div>
+  </div>
+
+  <!-- Total à payer -->
+  <div class="paiement-total">
+    <span>Total à payer</span>
+    Total : {{ commandeDetails.montantTotal }} MAD
+  </div>
+
+  <!-- Bouton -->
+  <button class="btn-payer" (click)="confirmPayment()">
+    Payer maintenant
+  </button>
+</div>
+
+<div class="facture-box">
+  <!-- Titre -->
+  <h2>🧾 Résumé de la Facture</h2>
+
+  <!-- Informations de commande -->
+  <div class="commande-info">
+    <h4>Informations de la commande</h4>
+    <p><strong>Numéro de commande:</strong> {{ commandeDetails.idCommande }}</p>
+    <p><strong>Montant total:</strong> {{ commandeDetails.montantTotal }} MAD</p>
+    <p><strong>Mode de paiement:</strong> {{ selectedPaymentMethod === 'card' ? 'Carte bancaire' : 'Espèces' }}</p>
+    <p><strong>Statut de la commande:</strong> {{ commandeDetails.statutCommande }}</p>
+  </div>
+  
+  <hr />
+  
+  <!-- Produits sélectionnés -->
+  <div class="produits-section">
+    <h4>Articles sélectionnés</h4>
+    <ul class="list-group">
+      <li *ngFor="let produit of commandeDetails.produits" class="list-group-item bg-light">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-2">
+            <strong class="text-capitalize">{{ produit.libelle }}</strong>
+            <span class="badge bg-warning text-dark">x{{ produit.quantite }}</span>
+          </div>
+          <span class="text-muted">{{ produit.prix }} MAD</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <hr />
+  
+  <!-- Total des articles -->
+  <div class="total-articles">
+    Nombre total d'articles: <strong>{{ getNombreTotalArticles() }}</strong>
+  </div>
+
+  <!-- Bouton pour imprimer la facture -->
+  <button class="btn-imprimer" (click)="telechargerFacturePdf()">Imprimer la Facture</button>
+</div>

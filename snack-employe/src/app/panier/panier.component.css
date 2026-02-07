@@ -1,0 +1,305 @@
+.panier-page {
+  background: #f9fcfd;
+  padding: 2rem;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+.retour {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.retour .material-icons {
+  margin-right: 5px;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.panier-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.produits, .resume {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  background: #ffe6e6;
+  color: #ff5722;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-left: auto;
+}
+
+.produit {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 1rem 0;
+  border-top: 1px solid #eee;
+}
+
+.produit img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.details {
+  flex: 1;
+}
+
+.quantite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantite button {
+  background: #eee;
+  border: none;
+  width: 26px;
+  height: 26px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.prix {
+  width: 70px;
+  text-align: right;
+  font-weight: bold;
+}
+
+.delete {
+  background: none;
+  border: none;
+  color: red;
+  cursor: pointer;
+}
+
+.resume .ligne {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.green { color: #43a047; }
+.orange { color: #ff9800; }
+.blue { color: #1e88e5; }
+
+.total {
+  font-size: 1.3rem;
+  margin: 1rem 0;
+  color: #e64a19;
+}
+
+
+.btn-commander {
+  background: #ff5722;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s;
+}
+
+.btn-commander:hover {
+  background: #e64a19;
+}
+
+.conditions {
+  font-size: 0.75rem;
+  color: #999;
+  margin-top: 1rem;
+  text-align: center;
+}
+.payment-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.payment-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.payment-content {
+  position: relative;
+  width: 450px;
+  max-width: 90%;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  z-index: 1001;
+}
+
+.payment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+  background: #f8f8f8;
+}
+
+.payment-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.close-payment {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #666;
+  cursor: pointer;
+}
+
+.payment-body {
+  padding: 20px;
+}
+
+.payment-item {
+  margin-bottom: 20px;
+}
+
+.payment-item label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #555;
+}
+
+.payment-value {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #e64a19;
+}
+
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.payment-method:hover {
+  background: #f9f9f9;
+}
+
+.method-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 10px;
+}
+
+.date-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.date-input .material-icons {
+  color: #888;
+  margin-right: 8px;
+}
+
+.date-input input {
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.payment-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid #eee;
+  background: #f8f8f8;
+}
+
+.btn-cancel {
+  background: #e0e0e0;
+  color: #333;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-confirm {
+  background: #ff5722;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-confirm:hover {
+  background: #e64a19;
+}

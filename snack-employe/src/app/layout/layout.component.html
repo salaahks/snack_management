@@ -1,0 +1,79 @@
+<div class="min-h-screen flex">
+    <!-- Sidebar -->
+    <div class="sidebar w-64 bg-gray-800 text-white flex flex-col" [class.closed]="isSidebarClosed">
+      <div class="sidebar-header p-4 bg-gray-900">
+        <div class="app-logo text-2xl font-bold">S</div>
+        <div class="app-name text-lg">Snack App</div>
+      </div>
+      <div class="sidebar-content flex-1 overflow-y-auto">
+        <div class="sidebar-group">
+          <div class="sidebar-group-label text-gray-400 px-4 py-2">Menu</div>
+          <div class="sidebar-group-content">
+            <nav class="sidebar-menu">
+              <div class="sidebar-menu-item">
+                <a routerLink="home" class="sidebar-menu-button px-4 py-2 flex items-center space-x-2">
+                  <mat-icon>home</mat-icon>
+                  <span>Accueil</span>
+                </a>
+              </div>
+              <div class="sidebar-menu-item">
+                <a routerLink="categorie-produit" class="sidebar-menu-button px-4 py-2 flex items-center space-x-2">
+                  <mat-icon>restaurant_menu</mat-icon>
+                  <span>Nouvelle Commande</span>
+                </a>
+              </div>
+              <div class="sidebar-menu-item">
+                <a routerLink="commande" class="sidebar-menu-button px-4 py-2 flex items-center space-x-2">
+                  <mat-icon>assignment</mat-icon>
+                  <span>Commande</span>
+                </a>
+              </div>
+              <div class="sidebar-menu-item">
+                <a routerLink="panier" class="sidebar-menu-button px-4 py-2 flex items-center space-x-2">
+                  <mat-icon>shopping_cart</mat-icon>
+                  <span>Panier</span>
+                </a>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-footer p-4 bg-gray-900">
+        <nav class="sidebar-menu">
+          <div class="sidebar-menu-item">
+            <a href="#" class="sidebar-menu-button px-4 py-2 flex items-center space-x-2">
+              <mat-icon>person</mat-icon>
+              <span>Profil</span>
+            </a>
+          </div>
+          <div class="sidebar-menu-item">
+            <a routerLink="/" class="sidebar-menu-button px-4 py-2 flex items-center space-x-2 logout-button">
+              <mat-icon color="warn">logout</mat-icon>
+              <span>Déconnexion</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  
+    <!-- Main content area -->
+    <div class="flex-1 flex flex-col">
+      <header class="app-header bg-white shadow-md p-4 flex justify-between items-center">
+        <div class="header-left flex items-center space-x-4">
+          <button class="sidebar-trigger" (click)="toggleSidebar()">
+            <mat-icon>menu</mat-icon>
+            <!-- Icone du menu pour mobile -->
+          </button>
+          <h1 class="header-title text-2xl font-semibold">Gestion du Snack</h1>
+        </div>
+        <div class="header-right">
+          <span class="user-role text-gray-600">Employé</span>
+        </div>
+      </header>
+      <main class="app-main p-4">
+        <div class="content">
+            <router-outlet></router-outlet>
+        </div>
+      </main>
+    </div>
+  </div>

@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@angular/animations": "^19.2.7",
+    "@angular/cdk": "^19.2.10",
+    "@angular/common": "^19.2.3",
+    "@angular/forms": "^19.2.3",
+    "@angular/material": "^19.2.10",
+    "@angular/router": "^19.2.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.17",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.0.17",
+    "vite": "^6.2.3"
+  }
+}

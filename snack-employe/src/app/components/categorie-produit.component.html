@@ -1,0 +1,48 @@
+<div class="container">
+  <!-- Titre principal comme dans la capture -->
+  <h1 class="main-title">Produits</h1>
+
+  <!-- Liste des Catégories -->
+  <div class="categories-container">
+    <h2 class="section-title">Tous</h2>
+    <div class="categories-tabs">
+      <button *ngFor="let categorie of categories"
+        (click)="getProduitsByCategorie(categorie.idCategorie)"
+        [class.active]="selectedCategoryId === categorie.idCategorie"
+        class="category-tab">
+        {{ categorie.libelle }}
+      </button>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Liste des Produits -->
+  <div class="product-grid">
+    <div *ngIf="selectedCategoryId && produits.length === 0" class="empty-state">
+      <p>Aucun produit trouvé</p>
+    </div>
+
+    <div *ngFor="let produit of produits" class="product-card">
+      <div class="product-image-container">
+        <img [src]="produit?.image" [alt]="produit.libelle" class="product-image" />
+      </div>
+      <div class="product-details">
+        <div class="product-header">
+          <h3 class="product-title">{{ produit.libelle }}</h3>
+          <div class="stock-badge">(Stock: {{ produit.quantiteIngredient }})</div>
+        </div>
+        <p class="product-description">{{produit.ingredientRequis}}</p>
+        <div class="product-footer">
+          <div class="product-price">{{ produit.prix.toFixed(2) }} Dh</div>
+          <div class="quantity-control">
+            <button (click)="updateQuantity(produit.idProduit, false)" class="quantity-button">-</button>
+            <span class="quantity-value">{{ quantities[produit.idProduit] || 1 }}</span>
+            <button (click)="updateQuantity(produit.idProduit, true)" class="quantity-button">+</button>
+          </div>
+          <button (click)="handleAddToCart(produit)" class="add-to-cart-button">+ Ajouter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

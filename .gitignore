@@ -1,0 +1,84 @@
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+*.ntvs*
+*.njsproj
+*.sln.docstates
+
+# Build et binaires
+bin/
+obj/
+out/
+TestResults/
+Debug/
+Release/
+GeneratedFiles/
+build/
+dist/
+
+# Packages
+*.nupkg
+packages/
+!packages/repositories.config
+
+# Logs et fichiers temporaires
+*.log
+*.tlog
+*.cache
+*.pdb
+*.ilk
+*.exp
+*.pyc
+*.pidb
+*.svclog
+*.scc
+
+# Fichiers de configuration et secrets
+appsettings.json
+appsettings.*.json
+secrets.json
+*.config
+*.csproj.user
+
+# Rider (JetBrains)
+.idea/
+*.sln.iml
+
+# Docker
+docker-compose.override.yml
+**/docker-compose.*.override.yml
+**/secrets.env
+.env
+
+# NPM et Node.js
+node_modules/
+package-lock.json
+yarn.lock
+
+# Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# SQL Server / Entity Framework
+*.mdf
+*.ldf
+Migrations/
+
+# Images et cache
+Thumbs.db
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.tiff
+
+# Autres fichiers générés
+*.obj
+*.iobj
+*.ipdb
+*.res
+*.ncb
+*.dbmdl
+*.jfm

@@ -1,0 +1,27 @@
+<div class="h-screen flex items-center justify-center">
+    <div class="p-6 bg-white shadow-md rounded-md w-82 h-96">
+      <h1 class="text-2xl text-gray-600 font-bold mb-4 text-center">
+        Account Detail
+      </h1>
+      <div *ngIf="accountDetail$ | async as admin">
+        <div class="text-center">
+          <div class="rounded-full bg-blue-500 my-4 text-3xl w-16 h-16 inline-flex items-center justify-center font-bold text-white">
+            {{ admin.nom[0] | uppercase }}
+          </div>
+        </div>
+        <hr class="py-2 border-slate-400">
+  
+        <div class="grid grid-cols-2 gap-3">
+          <div class="text-gray-600 font-bold text-sm px-3 py-1">Prénom :</div>
+          <div class="text-gray-800 font-medium text-sm py-1">{{ admin.prenom | titlecase }}</div>
+          
+          <div class="text-gray-600 font-bold text-sm px-3 py-1">Nom :</div>
+          <div class="text-gray-800 font-medium text-sm py-1">{{ admin.nom | titlecase }}</div>
+          
+          <div class="text-gray-600 font-bold text-sm px-3 py-1">Email :</div>
+          <div class="text-gray-800 font-medium text-sm py-1">{{ admin.login }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

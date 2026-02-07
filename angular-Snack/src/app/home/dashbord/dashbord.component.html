@@ -1,0 +1,53 @@
+<div class="container">
+  <!-- Filtres -->
+  <div class="tabs">
+    <button (click)="filterData('commandesAujourdhui')" class="tab active">Jour</button>
+    <button (click)="filterData('commandesSemaine')" class="tab">Semaine</button>
+    <button (click)="filterData('commandesMois')" class="tab">Mois</button>
+  </div>
+
+  <!-- Stats + Alertes -->
+  <div class="main-content">
+    <div class="left-panel">
+      <div class="card">
+        <div class="card-title">Commandes</div>
+        <div class="card-value">{{ filteredStats?.commandes || 0 }} Nbr Commande</div>
+        <div class="card-sub">Aujourd'hui</div>
+        <div class="card-icon purple-icon">📦</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Chiffre d'affaires</div>
+        <div class="card-value">{{ filteredStats?.ca || 0 }} Dh</div>
+        <div class="card-sub">Aujourd'hui</div>
+        <div class="card-icon purple-icon">💰</div>
+      </div>
+
+      <div class="employees-section">
+        <h3 class="section-title">👨‍💼 Employés</h3>
+        <div class="employee" *ngFor="let emp of employes">
+          <div>
+            <div class="employee-name">{{ emp.nom }}</div>
+            <div class="employee-role">{{ emp.poste }}</div>
+          </div>
+          <div class="employee-salaire">{{ emp.salaire  }} Dh</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="alertes-stock">
+        <div class="header">
+          <span class="title">📦 Alertes Stock</span>
+          <a routerLink="stock" class="btn-ajout" style="text-decoration: none;">+ Ajouter Stock</a>
+        </div>
+    
+        <div class="alert" *ngFor="let stock of stockAlertes">
+          <div class="alert-title">❗ {{ stock.libelle }}</div>
+          <div class="alert-text">Stock actuel : <strong>{{ stock.quantiteDisponible }} Kg</strong></div>
+          <div class="alert-text">Seuil minimal : <strong>{{ stock.quantiteReservee }} Kg</strong></div>
+        </div>
+      </div>
+    </div>    
+  </div>
+</div>

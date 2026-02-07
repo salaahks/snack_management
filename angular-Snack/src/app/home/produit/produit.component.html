@@ -1,0 +1,121 @@
+<div class="container">
+  <!-- Bouton Ajouter Produit -->
+  <button class="btn-add" (click)="toggleForm()">
+    {{ showForm ? 'Fermer' : 'Ajouter Produit' }}
+  </button>
+
+  <!-- Barre de recherche et tri -->
+  <div class="search-sort-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      (input)="onSearch()"
+      placeholder="Rechercher un produit..."
+      class="search-input"
+    />
+
+    <select [(ngModel)]="sortOption" (change)="onSort()" class="sort-select">
+      <option value="">Trier par</option>
+      <option value="libelle">Nom (A-Z)</option>
+      <option value="prix">Prix croissant</option>
+      <option value="quantite">Quantité croissante</option>
+    </select>
+  </div>
+
+  <!-- Formulaire Modal -->
+  <div *ngIf="showForm" class="modal">
+    <div class="modal-content">
+      <h2>{{ isEditMode ? 'Modifier' : 'Ajouter' }} Produit</h2>
+      <form (ngSubmit)="saveProduit()">
+        <div class="produit-info">
+          <input type="text" [(ngModel)]="produit.libelle" name="libelle" required placeholder="Libellé" />
+          <input type="text" [(ngModel)]="produit.ingredientRequis" name="ingredientRequis" required placeholder="Ingrédients" />
+          <input type="number" [(ngModel)]="produit.prix" name="prix" required placeholder="Prix" />
+          <input type="number" [(ngModel)]="produit.quantiteIngredient" name="quantiteIngredient" required placeholder="Quantité (Gramme)" />
+
+          <select [(ngModel)]="produit.idCategorie" name="categorieId" required>
+            <option value="" disabled selected>Choisir une catégorie</option>
+            <option *ngFor="let cat of categories" [value]="cat.idCategorie">
+              {{ cat.libelle }}
+            </option>
+          </select>
+
+          <div class="form-group">
+            <label for="stock">Stock</label>
+            <select [(ngModel)]="produit.idStock" name="stock" class="form-control" required>
+              <option value="">-- Sélectionnez un stock --</option>
+              <option *ngFor="let s of stocks" [value]="s.idStock">
+                {{ s.libelle }} (Quantité : {{ s.quantiteDisponible }})
+              </option>
+            </select>
+          </div>
+
+          <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+          <img *ngIf="imagePreview" [src]="imagePreview" alt="Aperçu" class="image-preview" />
+        </div>
+
+        <div class="produit-actions">
+          <button type="submit" class="btn-edit">{{ isEditMode ? 'Modifier' : 'Ajouter' }}</button>
+          <button type="button" class="btn-delete" (click)="toggleForm()">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tableau des Produits -->
+  <div class="produit-table">
+    <table>
+      <thead>
+        <tr class="table-header">
+          <th>Image</th>
+          <th>Nom</th>
+          <th>Prix</th>
+          <th>Quantité(g)</th>
+          <th>Actions</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let produit of produits" class="table-row">
+          <td>
+            <img *ngIf="produit.image && produit.image !== 'string'" 
+                 [src]="produit.image" 
+                 alt="{{ produit.libelle }}" 
+                 class="produit-thumb">
+            <ng-container *ngIf="!produit.image || produit.image === 'string'">
+              <span class="text-gray-400 italic">Aucune</span>
+            </ng-container>
+          </td>
+
+          <td>{{ produit.libelle }}</td>
+          <td>{{ produit.prix }} DH</td>
+          <td>{{ produit.quantiteIngredient }}g</td>
+
+          <td>
+            <div class="table-actions">
+              <button class="icon-btn-edit" (click)="editProduit(produit)">
+                <i class="fa fa-edit"></i>
+              </button>
+              <button class="icon-btn delete" (click)="deleteProduit(produit.idProduit)">
+                <i class="fa fa-trash"></i>
+              </button>
+            </div>
+          </td>
+
+          <td>
+            <button 
+              (click)="changerStatut(produit)"
+              class="btn-toggle"
+              [ngClass]="{ 'active': produit.statutActived }"
+            >
+              <span class="material-icons">
+                {{ produit.statutActived ? 'toggle_on' : 'toggle_off' }}
+              </span>
+              {{ produit.statutActived ? 'Activer' : 'Désactiver' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

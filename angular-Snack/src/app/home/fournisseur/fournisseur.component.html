@@ -1,0 +1,63 @@
+<div class="container">
+    <button class="btn-add" (click)="toggleForm()">
+      {{ showForm ? 'Fermer' : 'Ajouter Fournisseur' }}
+    </button>
+
+    <!-- Formulaire Modal -->
+    <div class="modal" *ngIf="showForm">
+      <div class="modal-content">
+        <h2 class="fournisseur-header">{{ isEditMode ? 'Modifier' : 'Ajouter' }} Fournisseur</h2>
+        <form (submit)="saveFournisseur()">
+          <div class="fournisseur-info">
+            <input type="text" [(ngModel)]="fournisseur.nomFournisseur" name="nomFournisseur" placeholder="nom fournisseur" required />
+            <input type="text" [(ngModel)]="fournisseur.adresse" name="adresse" placeholder="adresse" required />
+            <input type="email" [(ngModel)]="fournisseur.email" name="email" placeholder="Email" required />
+            <input type="text" [(ngModel)]="fournisseur.telephone" name="telephone" placeholder="Téléphone" required />
+            <input type="text" [(ngModel)]="fournisseur.siteWeb" name="siteWeb" placeholder="siteWeb" required />
+          </div>
+
+          <div class="fournisseur-actions">
+            <button type="submit" class="btn-edit">
+              {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+            </button>
+            <button type="button" class="btn-delete" (click)="toggleForm()">Annuler</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Liste des fournisseurs -->
+    <div class="fournisseur-grid">
+      <div *ngFor="let fournisseur of fournisseurs" class="fournisseur-card">
+        <div class="fournisseur-header">
+          <h3>{{ fournisseur.nomFournisseur }}</h3>
+        </div>
+        <div class="fournisseur-info">
+          <p><strong>Adresse:</strong> {{ fournisseur.adresse }}</p>
+          <p><strong>Email:</strong> {{ fournisseur.email }}</p>
+          <p><strong>Téléphone:</strong> {{ fournisseur.telephone }}</p>
+          <p><strong>Site Web:</strong> {{ fournisseur.siteWeb }}</p>
+        </div>
+        <div class="fournisseur-actions">
+          <button class="btn-edit" (click)="editFournisseur(fournisseur)">Modifier</button>
+          <button class="btn-delete" (click)="deleteFournisseur(fournisseur.idFournisseur)">Supprimer</button>
+          <button class="btn-view" (click)="toggleDetails(fournisseur)">Voir plus</button>
+        </div>
+
+        <!-- Détails supplémentaires affichés quand on clique sur "Voir plus" -->
+        <div class="modal" *ngIf="isDetailsModalOpen">
+          <div class="modal-content">
+            <h2 class="text-center">Détails du Fournisseur</h2>
+            <p><strong>Nom :</strong> {{ selectedFournisseur?.nomFournisseur }}</p>
+            <p><strong>Adresse:</strong> {{ selectedFournisseur?.adresse }}</p>
+            <p><strong>Email:</strong> {{ selectedFournisseur?.email }}</p>
+            <p><strong>Téléphone:</strong> {{ selectedFournisseur?.telephone }}</p>
+            <p><strong>Site Web:</strong> {{ selectedFournisseur?.siteWeb }}</p>
+            <div class="fournisseur-actions">
+              <button type="button" class="btn btn-secondary" (click)="closeDetailsModal()">Fermer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>

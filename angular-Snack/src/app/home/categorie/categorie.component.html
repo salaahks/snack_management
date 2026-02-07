@@ -1,0 +1,47 @@
+<div class="container">
+    <!-- Bouton Ajouter Catégorie -->
+    <button class="btn-add" (click)="toggleForm()">
+      Ajouter Catégorie
+    </button>
+  
+    <!-- Formulaire (affiché conditionnellement) -->
+    <div *ngIf="showForm" class="modal">
+      <div class="modal-content">
+        <h2>{{ isEditMode ? 'Modifier' : 'Ajouter' }} Catégorie</h2>
+        <form (ngSubmit)="saveCategorie()">
+            <div class="categorie-info">
+              <input type="text" [(ngModel)]="categorie.libelle" name="libelle" placeholder="Libellé" [ngModelOptions]="{standalone: true}">
+              <input type="file" (change)="onFileSelected($event)" accept="image/*">
+              <img *ngIf="imagePreview" [src]="imagePreview" alt="Aperçu image" class="image-preview">
+            </div>
+            <div class="categorie-actions">
+              <button type="submit" class="btn-edit">{{ isEditMode ? 'Modifier' : 'Ajouter' }}</button>
+              <button type="button" class="btn-delete" (click)="closeFormModal()">Annuler</button>
+            </div>
+          </form>          
+      </div>
+    </div>
+  
+    <!-- Liste des catégories -->
+    <div class="categorie-grid">
+      <div *ngFor="let cat of categories" class="categorie-card">
+        <h3>{{ cat.libelle }}</h3>
+        <img [src]="cat.image" alt="{{ cat.libelle }}" class="categorie-image">
+        <div class="button-group">
+          <button class="btn-edit" (click)="editCategorie(cat)">Modifier</button>
+          <button class="btn-delete" (click)="deleteCategorie(cat.idCategorie)">Supprimer</button>
+          <button class="btn-view" [routerLink]="['/produits', cat.idCategorie]">Voir plus</button>
+      </div>
+    </div>
+  
+    <!-- Modal Détails -->
+    <div *ngIf="isDetailsModalOpen" class="modal">
+      <div class="modal-content">
+        <h3>Détails de la Catégorie</h3>
+        <p><strong>Libellé :</strong> {{ selectedCategorie?.libelle }}</p>
+        <img [src]="selectedCategorie?.image" alt="Image" class="categorie-image">
+        <button class="btn-close" (click)="closeDetailsModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+  

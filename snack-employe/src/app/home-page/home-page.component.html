@@ -1,0 +1,44 @@
+<div class="container">
+    <!-- Filtres -->
+    <div class="tabs">
+      <button (click)="filterData('commandesAujourdhui')" class="tab active">Jour</button>
+      <button (click)="filterData('commandesSemaine')" class="tab">Semaine</button>
+      <button (click)="filterData('commandesMois')" class="tab">Mois</button>
+    </div>
+  
+    <!-- Stats + Alertes -->
+    <div class="main-content">
+      <div class="left-panel">
+        <div class="card">
+          <div class="card-title">Commandes</div>
+          <div class="card-value">{{ filteredStats?.commandes || 0 }} Nbr Commande</div>
+          <div class="card-sub">Aujourd'hui</div>
+          <div class="card-icon purple-icon">📦</div>
+        </div>
+  
+        <div class="card">
+          <div class="card-title">Chiffre d'affaires</div>
+          <div class="card-value">{{ filteredStats?.ca || 0 }} Dh</div>
+          <div class="card-sub">Aujourd'hui</div>
+          <div class="card-icon purple-icon">💰</div>
+        </div>
+
+        <div class="quick-actions">
+            <div class="action-card" routerLink="/layout/categorie-produit">
+                <mat-icon style="padding: 30px;" class="action-icon green-bg">add</mat-icon>
+              <div>
+                <div class="action-title">Ajouter un produit</div>
+                <div class="action-sub">Crée un nouveau produit à vendre</div>
+              </div>
+            </div>
+          
+            <div class="action-card" routerLink="/layout/commande">
+                <mat-icon style="padding: 30px;" class="action-icon blue-bg">receipt_long</mat-icon>
+              <div>
+                <div class="action-title">Voir les commandes</div>
+                <div class="action-sub">Consulte les commandes récentes</div>
+              </div>
+            </div>
+          </div>
+          
+    

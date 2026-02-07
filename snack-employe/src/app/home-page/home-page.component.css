@@ -1,0 +1,313 @@
+.dashboard-container {
+    .stats-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+  
+    .card-header {
+      padding-bottom: 0.5rem;
+    }
+  
+    .card-content {
+      padding: 1rem;
+    }
+  
+    .orders-list {
+      .order-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+  
+      .order-info {
+        .font-medium {
+          font-weight: bold;
+        }
+  
+        .text-muted-foreground {
+          color: #6c757d;
+        }
+      }
+  
+      .order-price {
+        .font-medium {
+          font-weight: bold;
+        }
+      }
+    }
+  
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+  
+      .create-order-card,
+      .view-products-card {
+        cursor: pointer;
+        transition: border-color 0.3s ease;
+      }
+  
+      .action-link {
+        display: flex;
+        padding: 1.5rem;
+        justify-content: space-between;
+        text-decoration: none;
+      }
+  
+      .icon-container {
+        background-color: rgba(245, 245, 245, 0.1);
+        border-radius: 50%;
+        padding: 1rem;
+      }
+  
+      .shopping-cart-icon {
+        font-size: 1.5rem;
+      }
+    }
+  
+    .chevron-right-icon {
+      width: 16px;
+      height: 16px;
+    }
+  
+    .no-orders {
+      font-size: 1rem;
+      color: #6c757d;
+    }
+  }
+  .container {
+    padding: 24px;
+    min-height: 85vh;
+    font-family: 'Segoe UI', sans-serif;
+    width: 100%;           /* S'assure que ça prend toute la largeur */
+    box-sizing: border-box;
+  }
+  
+  
+  .tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  
+  .tab {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  
+  .tab.active {
+    background-color: #edf2f7;
+    font-weight: bold;
+  }
+  
+  .main-content {
+    display: flex;
+    gap: 24px;
+    flex-wrap: nowrap;
+  }
+  
+  
+  .left-panel {
+    flex: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .right-panel {
+    flex: 2;
+  }
+  
+  .card {
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    position: relative;
+  }
+  
+  .card-title {
+    font-size: 16px;
+    color: #4a5568;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  .card-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2d3748;
+  }
+  
+  .card-sub {
+    font-size: 14px;
+    color: #718096;
+    margin-top: 4px;
+  }
+  
+  .card-icon {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    background-color: #f3e8ff;
+    color: #7c3aed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+  }
+  
+  .employees-section {
+    background-color: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+  
+  .section-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #5b21b6;
+    margin-bottom: 16px;
+  }
+  
+  .employee {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 0;
+  }
+  
+  .employee-name {
+    font-weight: 600;
+    color: #1a202c;
+  }
+  
+  .employee-role {
+    font-size: 14px;
+    color: #718096;
+  }
+  
+  .employee-salaire {
+    font-weight: 500;
+    color: #2d3748;
+  }
+  
+  .alertes-stock {
+    background-color: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  
+  .title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2d3748;
+  }
+  
+  .btn-ajout {
+    background-color: #8b5cf6;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  
+  .btn-ajout:hover {
+    background-color: #7c3aed;
+  }
+  
+  .alert {
+    background-color: #fee2e2;
+    border: 1px solid #fecaca;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  
+  .alert-title {
+    color: #b91c1c;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  
+  .alert-text {
+    font-size: 14px;
+    color: #4b5563;
+  }
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+  }
+  
+  .action-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .action-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  }
+  
+  .action-icon {
+    font-size: 24px;
+    padding: 12px;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .green-bg {
+    background-color: #38a169; /* Vert */
+  }
+  
+  .blue-bg {
+    background-color: #3182ce; /* Bleu */
+  }
+  
+  .action-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2d3748;
+  }
+  
+  .action-sub {
+    font-size: 14px;
+    color: #718096;
+  }
+  
+  

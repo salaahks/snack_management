@@ -1,0 +1,66 @@
+<div class="panier-page">
+  <div class="retour">
+    <a routerLink="/categorie-produit" class="material-icons">arrow_back</a> Retour aux produits
+  </div>
+
+  <h2><span class="material-icons">shopping_cart</span> Votre Panier</h2>
+
+  <div class="panier-grid">
+
+    <!-- Colonne de gauche : produits -->
+    <div class="produits">
+      <div class="header">
+        <span class="material-icons">shopping_bag</span> Produits dans la commande
+        <span class="badge">{{ cart.length }} article{{ cart.length > 1 ? 's' : '' }}</span>
+      </div>
+
+      <div class="produit" *ngFor="let item of cart; let i = index">
+        <img [src]="item.produit.image" alt="{{ item.produit.libelle }}" />
+        <div class="details">
+          <h3>{{ item.produit.libelle }}</h3>
+          <p>Prix unitaire: {{ item.produit.prix | number: '1.2-2' }} Dh</p>
+        </div>
+        <div class="quantite">
+          <button (click)="modifierQuantite(i, false)">-</button>
+          <span>{{ item.quantite }}</span>
+          <button (click)="modifierQuantite(i, true)">+</button>
+        </div>
+        <div class="prix">
+          {{ item.produit.prix * item.quantite | number: '1.2-2' }} Dh
+        </div>
+        <button class="delete" (click)="supprimerProduit(i)">
+          <span class="material-icons">delete</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Colonne de droite : résumé -->
+    <div class="resume">
+      <div class="header">
+        <span class="material-icons">receipt</span> Résumé de la commande
+        <span class="badge">{{ cart.length }} article</span>
+      </div>
+
+      <div class="ligne">Sous-total: <span>{{ montantTotal | number: '1.2-2' }} Dh</span></div>
+      <div class="ligne">Nombre d'articles: <span>{{ cart.length }}</span></div>
+      <div class="ligne d-flex align-items-center mb-3">
+        <label for="typeCommande" class="">Type de commande :</label>
+        <select id="typeCommande" [(ngModel)]="typeCommande" class="form-select w-auto" style="min-width: 160px;border: none;">
+          <option value="sur_place">Sur place</option>
+          <option value="a_emporter">À emporter</option>
+        </select>
+      </div>
+      
+      
+
+      <div class="total">Total: <strong>{{ montantTotal | number: '1.2-2' }} Dh</strong></div>
+
+      <button class="btn-commander" (click)="commander()">
+        <span class="material-icons">shopping_cart_checkout</span> Commander maintenant
+      </button>
+
+      <p class="conditions">En passant commande, vous acceptez nos conditions générales de vente.</p>
+    </div>
+  </div>
+</div>
+
